@@ -205,23 +205,22 @@
   <section id="demo">
     <h2>Serverless Auth Demo</h2>
     <div class="auth-container">
-      <form id="auth-form">
+      <div id="auth-form">
         <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">
-          Powered by AWS API Gateway, Lambda, and DynamoDB.
+          Secured by Amazon Cognito (OAuth 2.0 with PKCE). Your password goes to AWS, never to this website.
         </p>
-        <input type="text" id="username" placeholder="Username" required />
-        <input type="password" id="password" placeholder="Password" required />
         <div class="auth-buttons">
           <button type="button" class="auth-btn" onclick="registerUser()">Register</button>
           <button type="button" class="auth-btn primary" onclick="loginUser()">Login</button>
         </div>
-      </form>
+        <p id="auth-error" style="display: none; color: #ff6b6b; font-size: 0.85rem; margin-top: 1rem;"></p>
+      </div>
 
       <div id="user-list-container" style="display: none;">
-        <h3 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 1.1rem;">Registered Users</h3>
-        <p style="color: var(--text-muted); font-size: 0.85rem;">Successfully authenticated. Here is the database scan result:</p>
+        <h3 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 1.1rem;">Signed In</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Successfully authenticated with Amazon Cognito. Details from your ID token:</p>
         <ul id="user-list"></ul>
-        <button type="button" class="auth-btn" onclick="logoutUser()" style="margin-top: 1.5rem; width: 100%;">Logout / Reset</button>
+        <button type="button" class="auth-btn" onclick="logoutUser()" style="margin-top: 1.5rem; width: 100%;">Logout</button>
       </div>
     </div>
   </section>
@@ -497,6 +496,7 @@
     <p>© 2026 Lim Chee Hao, Lukas. Built with passion for technology.</p>
   </footer>
 
+  <script src="/assets/cognito-auth.js"></script>
   <script>
     // 1. Smooth scrolling for navigation links
     document.querySelectorAll('nav a').forEach(anchor => {
@@ -531,93 +531,56 @@
       observer.observe(el);
     });
 
-    // --- 3. SERVERLESS AUTH DEMO LOGIC ---
-    
-    // REPLACE THIS URL WITH YOUR NEW API GATEWAY INVOKE URL
-    const AUTH_API_URL = "https://g43wvkz1y7.execute-api.ap-southeast-1.amazonaws.com"; 
+    // --- 3. SERVERLESS AUTH DEMO LOGIC (Amazon Cognito) ---
+    // Config lives in /assets/cognito-auth.js
+
+    function showAuthError(message) {
+      const el = document.getElementById('auth-error');
+      el.textContent = message;
+      el.style.display = 'block';
+    }
 
     async function registerUser() {
-      const username = document.getElementById('username').value;
-      const password = document.getElementById('password').value;
-      
-      if(!username || !password) {
-        alert("Please enter a username and password.");
-        return;
-      }
-
-      try {
-        const response = await fetch(`${AUTH_API_URL}/register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-
-        const data = await response.json();
-        if (response.ok) {
-          alert("Registration successful! You can now log in.");
-        } else {
-          alert("Error: " + (data.error || "Failed to register"));
-        }
-      } catch (error) {
-        console.error("Registration Error:", error);
-        alert("Network error. Did you configure CORS on API Gateway?");
-      }
+      try { await CognitoAuth.redirectToLogin('signup'); }
+      catch (e) { showAuthError(e.message); }
     }
 
     async function loginUser() {
-      const username = document.getElementById('username').value;
-      const password = document.getElementById('password').value;
-      
-      if(!username || !password) {
-        alert("Please enter a username and password.");
-        return;
-      }
-
-      try {
-        const response = await fetch(`${AUTH_API_URL}/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-
-        const data = await response.json();
-        if (response.ok) {
-          displayUsers(data.registered_users);
-        } else {
-          alert("Error: " + (data.error || "Invalid credentials"));
-        }
-      } catch (error) {
-        console.error("Login Error:", error);
-        alert("Network error. Did you configure CORS on API Gateway?");
-      }
+      try { await CognitoAuth.redirectToLogin('login'); }
+      catch (e) { showAuthError(e.message); }
     }
 
-    function displayUsers(usersArray) {
+    function displayUser(user) {
       document.getElementById('auth-form').style.display = 'none';
-      const container = document.getElementById('user-list-container');
-      const listElement = document.getElementById('user-list');
-      
-      container.style.display = 'block';
-      listElement.innerHTML = ''; 
-      
-      if (usersArray && Array.isArray(usersArray)) {
-        usersArray.forEach(user => {
-          const li = document.createElement('li');
-          li.textContent = user;
-          listElement.appendChild(li);
-        });
-      } else {
+      document.getElementById('user-list-container').style.display = 'block';
+      const list = document.getElementById('user-list');
+      list.innerHTML = '';
+      [
+        `Email: ${user.email || '(not shared)'}`,
+        `User ID: ${user.sub}`,
+        `Session expires: ${user.expiresAt.toLocaleTimeString()}`,
+      ].forEach(text => {
         const li = document.createElement('li');
-        li.textContent = "No users found.";
-        listElement.appendChild(li);
-      }
+        li.textContent = text; // textContent, never innerHTML, for token data
+        list.appendChild(li);
+      });
     }
 
     function logoutUser() {
-      document.getElementById('auth-form').reset();
-      document.getElementById('auth-form').style.display = 'block';
-      document.getElementById('user-list-container').style.display = 'none';
+      CognitoAuth.logout();
     }
+
+    (async () => {
+      try {
+        const justSignedIn = await CognitoAuth.handleRedirect();
+        if (justSignedIn) document.getElementById('demo').scrollIntoView();
+      } catch (e) {
+        showAuthError(e.message);
+        document.getElementById('demo').scrollIntoView();
+      }
+      const user = CognitoAuth.getUser();
+      if (user) displayUser(user);
+    })();
   </script>
 </body>
 </html>
