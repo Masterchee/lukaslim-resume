@@ -22,11 +22,11 @@
 
       --accent-green:   #24CB71;
       --accent-green-light: rgba(36, 203, 113, 0.12);
-      --accent-purple:  #874FFF;
-      --accent-purple-light: rgba(135, 79, 255, 0.12);
+      --accent-red:     #FF4F5E;
+      --accent-red-light: rgba(255, 79, 94, 0.12);
       --accent-orange:  #FFB110;
       --accent-orange-light: rgba(255, 177, 16, 0.12);
-      --accent-red:     #F64932;
+
 
       --bg:             #0C1222;
       --bg-alt:         #111A2E;
@@ -75,7 +75,7 @@
        ═══════════════════════════════════════════════════════ */
     .scroll-progress {
       position: fixed; top: 0; left: 0; height: 3px; z-index: 10001;
-      background: linear-gradient(90deg, var(--primary), var(--accent-purple), var(--accent-green));
+      background: linear-gradient(90deg, var(--primary), var(--accent-red), var(--accent-green));
       transform-origin: left; transform: scaleX(0); will-change: transform;
     }
 
@@ -155,7 +155,7 @@
       animation: orb-drift-1 18s ease-in-out infinite;
     }
     .hero-orb-2 {
-      width: 400px; height: 400px; background: var(--accent-purple);
+      width: 400px; height: 400px; background: var(--accent-red);
       bottom: -20%; left: -12%;
       animation: orb-drift-2 22s ease-in-out infinite;
     }
@@ -216,7 +216,7 @@
       animation: word-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .hero h1 .word:nth-child(1) { animation-delay: 0.15s; }
-    .hero h1 .word:nth-child(2) { animation-delay: 0.3s; }
+    .hero h1 .word:nth-child(2) { display: block; animation-delay: 0.55s; }
     .hero h1 .word:nth-child(3) { animation-delay: 0.45s; }
 
     @keyframes word-reveal {
@@ -224,9 +224,8 @@
     }
 
     .hero h1 .gradient-text {
-      background: linear-gradient(135deg, var(--primary-light), var(--accent-purple));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--accent-red);
+      -webkit-text-fill-color: var(--accent-red);
     }
 
     .hero .subtitle {
@@ -385,7 +384,7 @@
     section h2::after {
       content: ''; position: absolute; bottom: -8px; left: 0;
       width: 48px; height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+      background: linear-gradient(90deg, var(--primary), var(--accent-red));
       border-radius: 2px;
     }
 
@@ -456,7 +455,7 @@
     .timeline::before {
       content: ''; position: absolute; left: 0; top: 0; bottom: 0;
       width: 2px;
-      background: linear-gradient(to bottom, var(--primary), var(--accent-purple), var(--border-strong));
+      background: linear-gradient(to bottom, var(--primary), var(--accent-red), var(--border-strong));
     }
 
     .timeline-item {
@@ -600,7 +599,7 @@
     .project-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+      background: linear-gradient(90deg, var(--primary), var(--accent-red));
       opacity: 0; transition: opacity 0.3s;
     }
 
@@ -638,7 +637,7 @@
     .auth-container::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-purple), var(--accent-green));
+      background: linear-gradient(90deg, var(--primary), var(--accent-red), var(--accent-green));
     }
 
     .auth-container input {
@@ -920,11 +919,11 @@
     <div class="section-label">01 — About</div>
     <h2>About Me</h2>
     <div class="about-text reveal">
-      <p>I am a Datacenter Technician — I insert cables to make stuff talk to each other, and I conduct surgeries on stuff to make them healthy. What stuff? Computer stuff.</p>
-      <p>I began my career with a solid foundation in mechanical electronics, honed through my work with the Republic of Singapore Air Force, gaining invaluable experience in troubleshooting computer systems supporting military capabilities. My passion for IT led me to earn certifications with Google IT Support, AWS CCP, and EPI CDCP with a keen interest in Datacenter Operations, Data Analytics, Cloud Computing, Web Development and AI.</p>
-      <p>At AWS, I support as a technician and provision the needs of the datacenters. I maintain and build hardware infrastructure in the cloud. As a team player, I drive and engage in projects to make my workplaces better. As an engineer, I develop purposeful data visuals dedicated to the team.</p>
-      <p>My interest in cloud services drives my enthusiasm to use data integration and data automation tools. I innovate on behalf of my customers with the knowledge I have.</p>
-      <p>As a member of Singapore Computer Society, I am dedicated to stay at the forefront of technological advancements while contributing to a safer, and more productive working environment.</p>
+      <p>I am a Datacenter Technician. I insert cables to make things talk to each other, and I perform surgeries on computer hardware that powers the cloud to keep it healthy.</p>
+      <p>I began my career with a solid foundation in mechatronics, during my work with the Republic of Singapore Air Force, where I gained invaluable experience troubleshooting computer systems that support military capabilities. My passion for IT led me to earn certifications in Google IT Support, AWS Cloud Practitioner, and EPI CDCP, with a keen interest in datacenter operations, data analytics, cloud computing, web development, and AI.</p>
+      <p>At AWS, I serve as a technician, provisioning and maintaining datacenters while building hardware infrastructure for the cloud. As a team player, I drive and contribute to projects that improve workplace operations. As an engineer, I develop data visualizations and dashboards that empower my team.</p>
+      <p>My interest in cloud services fuels my work with data integration and automation tools. I leverage this knowledge to innovate on behalf of my customers.</p>
+      <p>As a member of the Singapore Computer Society, I am dedicated to staying at the forefront of technological advancements while contributing to a safer and more productive work environment.</p>
     </div>
   </section>
 
@@ -949,17 +948,17 @@
         <div class="company">Amazon Web Services (AWS)</div>
         <div class="date">Dec 2024 – Present</div>
         <ul>
-          <li>Train New Hires on Data Center Operations role</li>
-          <li>Train employees across APAC on Amazon Quicksight and SQL</li>
-          <li>Respond and Manage Datacenter P, T, N Events, Drills, Tabletop exercises</li>
-          <li>Consolidate data for sharing and analysis</li>
-          <li>Build Quicksight Dashboards for Datacenter Teams across APAC</li>
-          <li>Amazon Quicksight POC</li>
-          <li>Run scripts in switches to validate traffic strength and troubleshoot network</li>
-          <li>Contribute and execute innovation projects within the datacenters</li>
-          <li>Code with AI to build functional webpages with databases</li>
-          <li>Run API calls to fetch data point to point</li>
-          <li>SME and assistant to data consolidation related projects</li>
+          <li>Train new hires on datacenter operations</li>
+          <li>Train employees across APAC on Amazon QuickSight and SQL</li>
+          <li>Respond to and manage datacenter P, T, and N events, drills, and tabletop exercises</li>
+          <li>Consolidate data for cross-team sharing and analysis</li>
+          <li>Build QuickSight dashboards for datacenter teams across APAC</li>
+          <li>Serve as AWS Quick point of contact</li>
+          <li>Run scripts on switches to validate traffic strength and troubleshoot network issues</li>
+          <li>Contribute to and execute innovation projects within the datacenters</li>
+          <li>Develop functional web applications with database backends using AI-assisted coding</li>
+          <li>Execute API calls to retrieve data across endpoints</li>
+          <li>Serve as SME and contributor on data consolidation projects</li>
         </ul>
       </div>
       <div class="timeline-item">
@@ -967,14 +966,14 @@
         <div class="company">Amazon Web Services (AWS)</div>
         <div class="date">Jun 2022 – Dec 2024 · 2 yrs 7 mos</div>
         <ul>
-          <li>Rack side cable patching to connect servers to cloud infrastructure</li>
-          <li>Troubleshoot, perform diagnostics, replace server parts</li>
-          <li>Network troubleshooting on switches, patch panels, fiber optics</li>
-          <li>Remote troubleshooting with CLI interfaces</li>
-          <li>Perform SQL data queries and build Quicksight visualizations</li>
-          <li>Created and rolled out Large Scale Event (LSE) collaboration tool</li>
-          <li>Built internal video library to improve trainee conversion rates</li>
-          <li>Consolidated job-specific internal URL webpage reaching thousands globally</li>
+          <li>Performed rack-side cable patching to connect servers to cloud infrastructure</li>
+          <li>Troubleshot, diagnosed, and replaced server components</li>
+          <li>Conducted network troubleshooting on switches, patch panels, and fiber optics</li>
+          <li>Performed remote troubleshooting via CLI</li>
+          <li>Wrote SQL queries and built QuickSight visualizations</li>
+          <li>Created and rolled out a Large Scale Event (LSE) collaboration tool</li>
+          <li>Built an internal video library to improve trainee-to-staff conversion rates</li>
+          <li>Consolidated job-specific resources into an internal webpage reaching thousands globally</li>
           <li>Centralized infrastructure operations data for business intelligence</li>
         </ul>
       </div>
@@ -983,9 +982,9 @@
         <div class="company">Amazon Web Services (AWS)</div>
         <div class="date">Mar 2022 – Jun 2022 · 4 mos</div>
         <ul>
-          <li>Learning about operations in a datacenter</li>
-          <li>Working in a datacenter environment</li>
-          <li>Aligning to Amazon Leadership Principles</li>
+          <li>Learned datacenter operations fundamentals</li>
+          <li>Gained hands-on experience in a datacenter environment</li>
+          <li>Aligned with Amazon Leadership Principles</li>
         </ul>
       </div>
       <div class="timeline-item">
@@ -993,11 +992,11 @@
         <div class="company">Republic of Singapore Air Force</div>
         <div class="date">Jan 2016 – Feb 2022 · 6 yrs 2 mos</div>
         <ul>
-          <li>Maintenance Forecasting and Events Planning</li>
-          <li>Shift work, On site and On Call support</li>
-          <li>Operations coordinator</li>
-          <li>Preventive and corrective maintenance for C2 Systems</li>
-          <li>Support from servers to users endpoints</li>
+          <li>Performed maintenance forecasting and event planning</li>
+          <li>Provided shift, on-site, and on-call support</li>
+          <li>Served as operations coordinator</li>
+          <li>Performed preventive and corrective maintenance on Command and Control(C2) systems</li>
+          <li>Provided end-to-end support from servers to user endpoints</li>
         </ul>
       </div>
     </div>
@@ -1028,7 +1027,7 @@
           <span class="skill-tag">S3</span>
           <span class="skill-tag">Lambda</span>
           <span class="skill-tag">RDS</span>
-          <span class="skill-tag">Amazon Quicksight</span>
+          <span class="skill-tag">AWS Quick</span>
           <span class="skill-tag">Amazon Bedrock</span>
           <span class="skill-tag">SQL</span>
         </div>
@@ -1120,12 +1119,12 @@
     <div class="projects-grid reveal-stagger">
       <div class="project-card">
         <h3>Innovation Project Portal</h3>
-        <p>Built and deployed a web application with AWS Quick that stores innovation projects with systems to book presentations with leadership</p>
-        <div class="tech-stack"><span>AWS Quick</span><span>Integration</span><span>Routines</span><span>Sharepoint</span><span>API</span></div>
+        <p>Built and deployed a web application using AWS QuickSight that stores innovation projects and enables booking presentations with leadership.</p>
+        <div class="tech-stack"><span>AWS QuickSight</span><span>Integration</span><span>Routines</span><span>SharePoint</span><span>API</span></div>
       </div>
       <div class="project-card">
         <h3>The Cloud Resume Challenge</h3>
-        <p>Built and deployed a 3 tier serverless architecture resume website on AWS using Lambda, DynamoDB, Amplify, Github</p>
+        <p>Built and deployed a three-tier serverless resume website on AWS using Lambda, DynamoDB, Amplify, and GitHub.</p>
         <div class="tech-stack"><span>AWS S3</span><span>AWS Amplify</span><span>AWS Lambda</span><span>DynamoDB</span><span>CloudWatch</span><span>CI/CD Pipeline</span></div>
       </div>
       <div class="project-card">
@@ -1135,8 +1134,8 @@
       </div>
       <div class="project-card">
         <h3>AI Hackathon – Personalized AI Search</h3>
-        <p>Built an agentic AI chatbot with information retrieval from S3, collaborative docs, web crawlers, and API functions using Amazon QuickSight Spaces.</p>
-        <div class="tech-stack"><span>Amazon S3</span><span>Quick Spaces</span><span>Quick Agent</span><span>Web Crawlers</span><span>API</span></div>
+        <p>Built an agentic AI chatbot with information retrieval from S3, collaborative documents, web crawlers, and API functions using Amazon Q Business.</p>
+        <div class="tech-stack"><span>Amazon S3</span><span>Amazon Q</span><span>Q Agent</span><span>Web Crawlers</span><span>API</span></div>
       </div>
       <div class="project-card">
         <h3>LSE Collaboration Tool</h3>
@@ -1144,9 +1143,9 @@
         <div class="tech-stack"><span>Microsoft Excel</span><span>Excel Formulas</span></div>
       </div>
       <div class="project-card">
-        <h3>APAC Quicksight Dashboards</h3>
-        <p>Built data visualization dashboards for Datacenter Teams across APAC, linking Excel and Redshift databases for automated periodic reporting.</p>
-        <div class="tech-stack"><span>Amazon Quicksight</span><span>Redshift</span><span>SQL</span><span>Excel</span></div>
+        <h3>APAC QuickSight Dashboards</h3>
+        <p>Built data visualization dashboards for datacenter teams across APAC, linking Excel and Redshift databases for automated periodic reporting.</p>
+        <div class="tech-stack"><span>Amazon QuickSight</span><span>Redshift</span><span>SQL</span><span>Excel</span></div>
       </div>
       <div class="project-card">
         <h3>Dual-Boot PC Setup</h3>
@@ -1160,13 +1159,13 @@
       </div>
       <div class="project-card">
         <h3>Parts Sanitization Toolbox</h3>
-        <p>A grab-n-go toolbox stored in office that gathers and stores all tools involving parts processing within the datahall.</p>
+        <p>Created a grab-and-go toolbox stored in the office that consolidates all tools required for parts processing within the data hall.</p>
         <div class="tech-stack"><span>Resourcefulness</span><span>Purchase Ordering</span></div>
       </div>
       <div class="project-card">
         <h3>Improvement Projects Portal</h3>
-        <p>A web portal of improvement projects to Create, Read, Update, and Delete Projects within a database with project details and external links to project resources.</p>
-        <div class="tech-stack"><span>AI Web Design</span><span>API Integration</span><span>Dataset</span><span>3 Tier Architecture</span></div>
+        <p>Built a web portal for managing improvement projects with full CRUD operations, a database for project details, and external links to project resources.</p>
+        <div class="tech-stack"><span>AI Web Design</span><span>API Integration</span><span>Database</span><span>Three-Tier Architecture</span></div>
       </div>
     </div>
   </section>
@@ -1182,17 +1181,12 @@
         <div class="date">Mar 2025</div>
       </div>
       <div class="edu-item">
-        <h3>AWS Certified Cloud Practitioner</h3>
-        <div class="school">Pearson Vue</div>
-        <div class="date">Oct 2024</div>
-      </div>
-      <div class="edu-item">
-        <h3>Google Data Analyst Course – Data Analytics</h3>
+        <h3>Google Data Analystics</h3>
         <div class="school">Coursera</div>
         <div class="date">Jun 2024</div>
       </div>
       <div class="edu-item">
-        <h3>Google IT Support Professional Certificate</h3>
+        <h3>Google IT Support Professional</h3>
         <div class="school">Coursera</div>
         <div class="date">Dec 2021 – Feb 2022</div>
       </div>
